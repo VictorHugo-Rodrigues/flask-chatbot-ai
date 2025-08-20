@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat com IA</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="chat-container">
+    <header class="chat-header">
+      <h1>Chat com IA</h1>
+      <button id="toggle-dark" aria-label="Alternar tema">🌙</button>
+    </header>
+
+    <main id="chat-container" class="chat-messages">
+      {% if historico and historico|length > 0 %}
+        {% for item in historico %}
+          <div class="message user">
+            <span>Você</span>
+            <p>{{ item.pergunta }}</p>
+          </div>
+          <div class="message bot">
+            <span>IA</span>
+            <p>{{ item.resposta }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-history">Nenhuma conversa ainda. Envie sua primeira pergunta!</p>
+      {% endif %}
+    </main>
+
+    <form id="chat-form" class="chat-input">
+      <textarea id="mensagem" name="mensagem" placeholder="Digite sua pergunta..." rows="2" required></textarea>
+      <button id="enviar" type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
